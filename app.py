@@ -80,7 +80,7 @@ def _sapaan(jam: int) -> str:
     Input    : jam (int) nilai jam lokal dalam rentang 0 sampai 23
     Output   : str kalimat sapaan ramah satu kalimat
     Memanggil: tidak memanggil fungsi eksternal (fungsi murni)
-    Dipanggil: _tampilkan_beranda()
+    Dipanggil: _tampilkan_beranda(), tests/test_app.py
     """
     if 4 <= jam <= 10:
         return "Selamat pagi! Sambil ngopi, mau tanya apa soal Git hari ini?"
@@ -97,7 +97,7 @@ def _escape_markdown(teks: str) -> str:
     Input    : teks (str) teks masukan yang akan ditampilkan pada Markdown
     Output   : str teks dengan setiap karakter tanda baca ASCII diberi awalan backslash
     Memanggil: tidak memanggil fungsi eksternal (fungsi murni)
-    Dipanggil: _tampilkan_respons(), _tampilkan_riwayat(), _proses_pertanyaan()
+    Dipanggil: _tampilkan_respons(), _tampilkan_riwayat(), _proses_pertanyaan(), tests/test_app.py
     """
     # Memberi backslash pada tanda baca ASCII agar format Markdown tidak aktif
     return "".join(

@@ -20,7 +20,7 @@ def validasi_input(pesan: Any) -> tuple[bool, str]:
     Input    : pesan (Any) teks pesan pengguna yang akan divalidasi
     Output   : tuple[bool, str] status kelayakan (True jika valid) dan pesan kesalahan
     Memanggil: isinstance(), str.strip(), len(), any(), str.isalnum()
-    Dipanggil: GitBot.jawab(), belum ada (direncanakan dari app.py pada Tahap 9 sesuai PLAN-KODE.md)
+    Dipanggil: GitBot.jawab(), tests/test_chatbot.py
     """
     if not isinstance(pesan, str):
         return False, "Pesan masukan harus berupa teks string."
@@ -104,7 +104,7 @@ class GitBot:
     Input    : kb (dict), matcher (objek dengan metode cari), threshold (float 0.0-1.0)
     Output   : instansi GitBot
     Memanggil: _validasi_kb(), _validasi_matcher(), _validasi_threshold()
-    Dipanggil: main(), belum ada (direncanakan dari app.py pada Tahap 9 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+    Dipanggil: main(), app.py (_siapkan_bot()), src/evaluate.py (_siapkan_bot()), tests/test_chatbot.py
     """
 
     def __init__(self, kb: dict, matcher: Any, threshold: float) -> None:
@@ -113,7 +113,7 @@ class GitBot:
         Input    : kb (dict), matcher (Any), threshold (float)
         Output   : None
         Memanggil: _validasi_kb(), _validasi_matcher(), _validasi_threshold()
-        Dipanggil: main(), belum ada (direncanakan dari app.py pada Tahap 9 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: main(), app.py (_siapkan_bot()), src/evaluate.py (_siapkan_bot()), tests/test_chatbot.py
         """
         _validasi_kb(kb)
         _validasi_matcher(matcher)
@@ -142,7 +142,7 @@ class GitBot:
         Input    : status, intent, skor, jawaban, perintah, kandidat, pesan_error
         Output   : dict berisi tepat 7 field standar respons GitBot
         Memanggil: dict literal
-        Dipanggil: GitBot.jawab(), GitBot._evaluasi_kandidat()
+        Dipanggil: GitBot.jawab(), GitBot._evaluasi_kandidat(), GitBot._respons_ok()
         """
         return {
             "status": status,
@@ -154,12 +154,29 @@ class GitBot:
             "pesan_error": pesan_error,
         }
 
+    def _respons_ok(
+        self, id_intent: str, skor: float, kandidat: list[tuple[str, float]]
+    ) -> dict:
+        """Membentuk respons status ok dari entri intent yang lolos ambang batas.
+
+        Input    : id_intent (str), skor (float), kandidat (list[tuple[str, float]])
+        Output   : dict respons GitBot berstatus ok beserta jawaban dan salinan perintah
+        Memanggil: dict.get(), list(), self._buat_respons()
+        Dipanggil: GitBot._evaluasi_kandidat()
+        """
+        entri = self._peta_intent[id_intent]
+        cmd = entri.get("perintah", [])
+        perintah = list(cmd) if isinstance(cmd, list) else []
+        return self._buat_respons(
+            "ok", id_intent, skor, entri.get("jawaban", ""), perintah, list(kandidat), ""
+        )
+
     def _evaluasi_kandidat(self, kandidat: list[tuple[str, float]]) -> dict:
         """Mengevaluasi daftar kandidat intent terhadap threshold dan knowledge base.
 
         Input    : kandidat (list[tuple[str, float]]) pasangan id intent dan skor
         Output   : dict respons dengan status ok, fallback, atau error
-        Memanggil: self._buat_respons(), list(), dict.get()
+        Memanggil: self._buat_respons(), self._respons_ok(), list()
         Dipanggil: GitBot.jawab()
         """
         if not kandidat:
@@ -170,44 +187,17 @@ class GitBot:
         id_teratas, skor_teratas = kandidat[0]
         skor_f = float(skor_teratas)
         if id_teratas not in self._peta_intent:
-            return self._buat_respons(
-                "error",
-                None,
-                skor_f,
-                "",
-                [],
-                list(kandidat),
-                f"Intent '{id_teratas}' tidak ditemukan dalam knowledge base.",
-            )
+            pesan_err = f"Intent '{id_teratas}' tidak ditemukan dalam knowledge base."
+            return self._buat_respons("error", None, skor_f, "", [], list(kandidat), pesan_err)
 
         # Evaluasi threshold kemiripan kosine:
-        # Skor kemiripan kosine adalah ukuran kedekatan sudut antar-vektor kalimat,
-        # BUKAN probabilitas Bayesian atau probabilitas softmax (tidak harus berjumlah 1.0).
-        # Pertanyaan dengan skor di bawah ambang batas (threshold) dialihkan ke fallback
-        # agar chatbot tidak memberikan jawaban yang keliru (menghindari false positive).
-        # Nilai threshold dari config.py adalah baseline heuristik yang dituning pada Tahap 11.
+        # Skor kosine adalah ukuran kedekatan sudut antar-vektor (bukan probabilitas softmax).
+        # Skor di bawah threshold dialihkan ke fallback untuk mencegah jawaban keliru.
         if skor_f >= self.threshold:
-            entri = self._peta_intent[id_teratas]
-            cmd = entri.get("perintah", [])
-            perintah = list(cmd) if isinstance(cmd, list) else []
-            return self._buat_respons(
-                "ok",
-                id_teratas,
-                skor_f,
-                entri.get("jawaban", ""),
-                perintah,
-                list(kandidat),
-                "",
-            )
+            return self._respons_ok(id_teratas, skor_f, kandidat)
 
         return self._buat_respons(
-            "fallback",
-            None,
-            skor_f,
-            self.kb["fallback"]["jawaban"],
-            [],
-            list(kandidat),
-            "",
+            "fallback", None, skor_f, self.kb["fallback"]["jawaban"], [], list(kandidat), ""
         )
 
     def jawab(self, pesan: Any) -> dict:
@@ -216,7 +206,7 @@ class GitBot:
         Input    : pesan (Any) teks pertanyaan pengguna yang diajukan ke chatbot
         Output   : dict berisi status, intent, skor, jawaban, perintah, kandidat, pesan_error
         Memanggil: validasi_input(), self.matcher.cari(), self._buat_respons(), self._evaluasi_kandidat()
-        Dipanggil: main(), _jalankan_loop(), belum ada (direncanakan dari app.py pada Tahap 9 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: main(), _jalankan_loop(), app.py (_proses_pertanyaan()), src/evaluate.py (_jalankan_evaluasi_metode(), _evaluasi_satu_pertanyaan()), tests/test_chatbot.py
         """
         valid, pesan_err = validasi_input(pesan)
         if not valid:
@@ -244,7 +234,7 @@ def _buat_matcher(metode: str) -> BaseMatcher:
     Input    : metode (str) pengenal metode pencocokan ('tfidf', 'embedding', 'indobert')
     Output   : instansi BaseMatcher siap di-fit
     Memanggil: TfidfMatcher(), EmbeddingMatcher(), IndoBertMatcher()
-    Dipanggil: main(), app.py
+    Dipanggil: main(), app.py (_muat_sumber()), src/evaluate.py (_siapkan_bot()), tests/test_chatbot.py
     """
     nama = metode.lower().strip()
     if nama == "tfidf":
@@ -341,7 +331,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     Input    : argv (Optional[list[str]]) argumen baris perintah (None untuk sys.argv[1:])
     Output   : int kode keluar (0 jika sukses, 1 jika inisialisasi gagal)
     Memanggil: _parse_args(), muat_kb(), _buat_matcher(), matcher.fit(), daftar_contoh(), GitBot(), bot.jawab(), _cetak_respons(), _jalankan_loop()
-    Dipanggil: modul chatbot (__main__)
+    Dipanggil: modul chatbot (__main__), tests/test_chatbot.py
     """
     args = _parse_args(argv)
     try:

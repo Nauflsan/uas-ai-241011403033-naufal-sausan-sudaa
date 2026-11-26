@@ -1,3 +1,5 @@
+"""Modul gaya tampilan CSS kustom untuk antarmuka Streamlit GitBot."""
+
 import streamlit as st
 
 CSS = """
@@ -118,4 +120,11 @@ pre {
 
 
 def inject_css():
+    """Menyuntikkan gaya CSS kustom ke halaman antarmuka Streamlit GitBot.
+
+    Input    : None
+    Output   : None
+    Memanggil: st.markdown() untuk menerapkan blok CSS pada aplikasi
+    Dipanggil: main() di app.py
+    """
     st.markdown(CSS, unsafe_allow_html=True)

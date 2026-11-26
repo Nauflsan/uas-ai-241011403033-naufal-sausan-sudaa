@@ -7,7 +7,7 @@ EmbeddingMatcher berbasis representasi sentence embedding multibahasa, serta
 IndoBertMatcher berbasis representasi model IndoBERT mentah dengan mean pooling.
 """
 
-from typing import Optional, Union
+from typing import Optional
 import numpy as np
 from sentence_transformers import SentenceTransformer, models
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -47,7 +47,7 @@ class BaseMatcher:
     Input    : None
     Output   : instansi BaseMatcher
     Memanggil: None
-    Dipanggil: TfidfMatcher (sebagai kelas induk), EmbeddingMatcher (sebagai kelas induk)
+    Dipanggil: TfidfMatcher (sebagai kelas induk), EmbeddingMatcher (sebagai kelas induk), tests/test_matcher.py
     """
 
     def __init__(self) -> None:
@@ -56,7 +56,7 @@ class BaseMatcher:
         Input    : None
         Output   : None
         Memanggil: None
-        Dipanggil: TfidfMatcher.__init__(), EmbeddingMatcher.__init__()
+        Dipanggil: TfidfMatcher.__init__(), EmbeddingMatcher.__init__(), tests/test_matcher.py
         """
         self._terlatih: bool = False
         self._daftar_intent_unik: list[str] = []
@@ -68,7 +68,7 @@ class BaseMatcher:
         Input    : contoh (list[tuple[str, str]]) daftar pasangan (intent_id, kalimat)
         Output   : None
         Memanggil: _validasi_elemen_contoh() untuk memvalidasi format data masukan
-        Dipanggil: TfidfMatcher.fit(), EmbeddingMatcher.fit()
+        Dipanggil: TfidfMatcher.fit(), EmbeddingMatcher.fit(), tests/test_matcher.py
         """
         # Validasi struktur parameter contoh
         if not isinstance(contoh, list):
@@ -145,7 +145,7 @@ class BaseMatcher:
         Input    : teks (str) pertanyaan pengguna, top_k (int) jumlah intent teratas
         Output   : list[tuple[str, float]] daftar pasangan (intent_id, skor) urut menurun
         Memanggil: self._validasi_pencarian()
-        Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: GitBot.jawab() (polimorfik lewat self.matcher.cari), tests/test_matcher.py
         """
         self._validasi_pencarian(teks, top_k)
         raise NotImplementedError("Metode cari() harus diimplementasikan oleh kelas turunan.")
@@ -160,7 +160,7 @@ class TfidfMatcher(BaseMatcher):
     Input    : None
     Output   : instansi TfidfMatcher
     Memanggil: super().__init__(), TfidfVectorizer()
-    Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8, app.py pada Tahap 9, dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+    Dipanggil: _buat_matcher() di src/chatbot.py, modul matcher (__main__), tests/test_chatbot.py, tests/test_matcher.py
     """
 
     def __init__(self) -> None:
@@ -169,7 +169,7 @@ class TfidfMatcher(BaseMatcher):
         Input    : None
         Output   : None
         Memanggil: super().__init__(), TfidfVectorizer()
-        Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8, app.py pada Tahap 9, dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: _buat_matcher() di src/chatbot.py, modul matcher (__main__), tests/test_chatbot.py, tests/test_matcher.py
         """
         super().__init__()
         # Menggunakan parameter bawaan default scikit-learn tanpa tuning (baseline)
@@ -183,7 +183,7 @@ class TfidfMatcher(BaseMatcher):
         Input    : contoh (list[tuple[str, str]]) daftar pasangan (intent_id, kalimat)
         Output   : None
         Memanggil: super().fit(), normalisasi() dengan stem=True, vectorizer.fit_transform()
-        Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8, app.py pada Tahap 9, dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: main() di src/chatbot.py, _muat_sumber() di app.py, _siapkan_bot() di src/evaluate.py, modul matcher (__main__), tests/test_chatbot.py, tests/test_matcher.py
         """
         super().fit(contoh)
 
@@ -203,7 +203,7 @@ class TfidfMatcher(BaseMatcher):
         Input    : teks (str) teks pertanyaan, top_k (int) jumlah kandidat teratas
         Output   : list[tuple[str, float]] pasangan (intent_id, skor) urut menurun
         Memanggil: self._validasi_pencarian(), normalisasi() dengan stem=True, vectorizer.transform(), cosine_similarity(), self._agregasi_skor_intent()
-        Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: GitBot.jawab() di src/chatbot.py, modul matcher (__main__), tests/test_matcher.py
         """
         self._validasi_pencarian(teks, top_k)
 
@@ -236,7 +236,7 @@ class EmbeddingMatcher(BaseMatcher):
     Input    : nama_model (str) nama atau identifier model SentenceTransformer
     Output   : instansi EmbeddingMatcher
     Memanggil: super().__init__(), self._muat_model()
-    Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8, app.py pada Tahap 9, dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+    Dipanggil: _buat_matcher() di src/chatbot.py, IndoBertMatcher (sebagai kelas induk), modul matcher (__main__), tests/test_matcher.py
     """
 
     def __init__(self, nama_model: str) -> None:
@@ -245,7 +245,7 @@ class EmbeddingMatcher(BaseMatcher):
         Input    : nama_model (str) identifier model pretrained SentenceTransformer
         Output   : None
         Memanggil: super().__init__(), self._muat_model()
-        Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8, app.py pada Tahap 9, dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: _buat_matcher() di src/chatbot.py, IndoBertMatcher.__init__(), modul matcher (__main__), tests/test_matcher.py
         """
         super().__init__()
         # Validasi parameter nama_model wajib string dan tidak kosong
@@ -298,7 +298,7 @@ class EmbeddingMatcher(BaseMatcher):
         Input    : daftar_teks (list[str]) daftar kalimat yang akan diubah ke vektor
         Output   : np.ndarray matriks embedding 2D berdimensi (jumlah_teks, dimensi)
         Memanggil: self.model.encode()
-        Dipanggil: fit(), cari()
+        Dipanggil: fit(), cari(), tests/test_matcher.py
         """
         vektor = self.model.encode(daftar_teks, convert_to_numpy=True)
         arr = np.asarray(vektor, dtype=np.float32)
@@ -311,7 +311,7 @@ class EmbeddingMatcher(BaseMatcher):
         Input    : contoh (list[tuple[str, str]]) daftar pasangan (intent_id, kalimat)
         Output   : None
         Memanggil: super().fit(), normalisasi() dengan stem=False, self._encode()
-        Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8, app.py pada Tahap 9, dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: main() di src/chatbot.py, _muat_sumber() di app.py, _siapkan_bot() di src/evaluate.py, modul matcher (__main__), tests/test_matcher.py
         """
         super().fit(contoh)
 
@@ -330,7 +330,7 @@ class EmbeddingMatcher(BaseMatcher):
         Input    : teks (str) teks pertanyaan, top_k (int) kuota kandidat teratas
         Output   : list[tuple[str, float]] pasangan (intent_id, skor) urut menurun
         Memanggil: self._validasi_pencarian(), normalisasi() dengan stem=False, self._encode(), cosine_similarity(), self._agregasi_skor_intent()
-        Dipanggil: belum ada (direncanakan dari chatbot.py pada Tahap 8 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: GitBot.jawab() di src/chatbot.py, modul matcher (__main__), tests/test_matcher.py
         """
         self._validasi_pencarian(teks, top_k)
 
@@ -369,7 +369,7 @@ class IndoBertMatcher(EmbeddingMatcher):
     Input    : None
     Output   : instansi IndoBertMatcher
     Memanggil: super().__init__() dengan MODEL_INDOBERT
-    Dipanggil: modul matcher (__main__), belum ada (direncanakan dari app.py pada Tahap 9 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+    Dipanggil: _buat_matcher() di src/chatbot.py, modul matcher (__main__), tests/test_matcher.py
     """
 
     def __init__(self) -> None:
@@ -378,7 +378,7 @@ class IndoBertMatcher(EmbeddingMatcher):
         Input    : None
         Output   : None
         Memanggil: super().__init__() dengan MODEL_INDOBERT
-        Dipanggil: modul matcher (__main__), belum ada (direncanakan dari app.py pada Tahap 9 dan evaluate.py pada Tahap 10 sesuai PLAN-KODE.md)
+        Dipanggil: _buat_matcher() di src/chatbot.py, modul matcher (__main__), tests/test_matcher.py
         """
         super().__init__(MODEL_INDOBERT)
 

@@ -38,7 +38,7 @@ class KBError(Exception):
     Input    : pesan kesalahan (str)
     Output   : instansi KBError
     Memanggil: Exception.__init__() untuk inisialisasi pesan kesalahan
-    Dipanggil: muat_kb() saat terjadi kesalahan berkas, JSON rusak, atau skema
+    Dipanggil: _validasi_skema(), muat_kb(), modul knowledge_base (__main__), main() di src/chatbot.py, _siapkan_bot() di app.py, _muat_data_evaluasi() di src/evaluate.py, tests/test_knowledge_base.py
     """
     pass
 
@@ -74,7 +74,7 @@ def muat_kb(path: Union[str, Path]) -> dict:
     Input    : path (str atau Path) lokasi berkas knowledge base
     Output   : dict berisi data knowledge base yang telah dimuat
     Memanggil: open(), json.load(), _validasi_skema() untuk validasi struktur
-    Dipanggil: GitBot.__init__(), modul pengujian, dan skrip evaluasi
+    Dipanggil: modul knowledge_base (__main__), modul matcher (__main__), main() di src/chatbot.py, _muat_sumber() di app.py, _muat_data_evaluasi() di src/evaluate.py, tests/test_knowledge_base.py
     """
     path_obj = Path(path)
 
@@ -134,7 +134,7 @@ def validasi_kb(kb: dict) -> list[str]:
     Input    : kb (dict) data knowledge base
     Output   : list[str] berisi daftar pesan kesalahan (kosong jika valid)
     Memanggil: _periksa_intent() untuk memvalidasi tiap elemen intent
-    Dipanggil: Skrip CLI knowledge base, matcher, dan modul pengujian
+    Dipanggil: modul knowledge_base (__main__), tests/test_knowledge_base.py
     """
     # Memeriksa apakah root berupa dict dan memiliki intents list
     if not isinstance(kb, dict) or not isinstance(kb.get("intents"), list):
@@ -162,7 +162,7 @@ def daftar_contoh(kb: dict) -> list[tuple[str, str]]:
     Input    : kb (dict) data knowledge base
     Output   : list[tuple[str, str]] pasangan (intent_id, kalimat_contoh)
     Memanggil: isinstance() untuk validasi list, dict.get() untuk membaca data
-    Dipanggil: Matcher.fit() saat membentuk representasi vektor/indeks kata
+    Dipanggil: modul knowledge_base (__main__), modul matcher (__main__), main() di src/chatbot.py, _muat_sumber() di app.py, _evaluasi_semua_metode() di src/evaluate.py, tests/test_knowledge_base.py, tests/test_chatbot.py
     """
     hasil = []
     intents = kb.get("intents", []) if isinstance(kb, dict) else []

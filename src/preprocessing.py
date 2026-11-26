@@ -52,7 +52,7 @@ def _dapatkan_stemmer():
     Input    : None
     Output   : objek Stemmer dari library PySastrawi
     Memanggil: StemmerFactory().create_stemmer() jika belum ada dalam cache
-    Dipanggil: _stem_kata()
+    Dipanggil: _stem_kata(), tests/test_preprocessing.py
     """
     global _STEMMER
     # Inisialisasi malas (lazy): stemmer hanya dibuat sekali saat pertama kali dibutuhkan
@@ -205,7 +205,7 @@ def normalisasi(teks: str, stem: bool = False) -> str:
     Input    : teks (str) teks masukan pengguna, stem (bool) opsi untuk stemming
     Output   : str teks hasil prapemrosesan siap pakai
     Memanggil: _hapus_kontrol_dan_emoji(), _ganti_slang(), _lakukan_stemming()
-    Dipanggil: belum ada (direncanakan dari matcher.py pada Tahap 5 dan chatbot.py pada Tahap 8 sesuai PLAN-KODE.md)
+    Dipanggil: TfidfMatcher.fit(), TfidfMatcher.cari(), EmbeddingMatcher.fit(), EmbeddingMatcher.cari(), modul preprocessing (__main__), tests/test_preprocessing.py, tests/test_matcher.py
     """
     # Validasi parameter tipe data secara eksplisit
     if not isinstance(teks, str):
