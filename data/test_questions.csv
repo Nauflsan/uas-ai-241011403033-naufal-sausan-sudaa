@@ -1,0 +1,41 @@
+pertanyaan,intent_benar,kategori
+"Di Linux, saya perlu mengatur nama dan email di Git supaya commit punya identitas. Langkahnya bagaimana?",setup_awal,normal
+"Saat git push lewat HTTPS saya diminta kredensial, tapi password akun GitHub saya ditolak. Apa yang harus dilakukan?",login_github,normal
+Bagaimana mengunduh sebuah repo dari GitHub supaya bisa saya kerjakan di folder Documents?,clone_repo,normal
+"Saya sudah git init dan commit di folder proyek, langkah menghubungkannya ke repo kosong di GitHub apa saja?",push_pertama,normal
+"Aturan menulis subjek commit yang baik itu bagaimana? Panjangnya berapa, dan pakai kalimat lampau atau perintah?",saran_commit,normal
+Saya ingin bereksperimen tanpa mengganggu main. Bagaimana membuat cabang baru lalu langsung masuk ke dalamnya?,bikin_pindah_branch,normal
+"Kalau ingin melihat commit baru dari rekan dulu sebelum digabungkan ke kerjaan saya, lebih baik fetch atau pull?",fetch_vs_pull,normal
+Updates were rejected because the remote contains work that you do not have locally. Artinya apa dan solusinya bagaimana?,push_ditolak,normal
+Setelah git pull muncul CONFLICT di index.php. Bagaimana cara memilih kode mana yang dipakai?,merge_conflict,normal
+Token akses saya terlihat di commit lama pada repo GitHub saya. Menghapusnya di commit baru sudah cukup atau ada langkah lain?,secret_kepush,normal
+"abis git pull keluar hint disuruh milih rebase apa nggak, males nih tiap kali ditanyain. setting permanennya gmn?",divergent_branches,gaul
+"bang gw lg ngoding trs mau narik update dari github tp git nolak, katanya ada yg bakal kehapus kalo diterusin. gimana dah",local_changes_overwritten,gaul
+"git checkout nolak, katanya suruh commit atau stash dulu, padahal kerjaan gw blm kelar",local_changes_overwritten,gaul
+"kita bertiga ngerjain tugas kelompok di satu repo, enaknya aturan mainnya gimana ya biar ga rebutan main",alur_tim_aman,gaul
+"udh push branch gw, terus sekarang ngapain di github biar temen bisa review kodingan gw",pull_request,gaul
+"gw mau nyimpen coding yg belum kelar tanpa commit, trus ntar dibuka lagi. pake apaan sih",stash,gaul
+"folder vendor sama file config lokal gw jangan ikut ke github dong, gimana bikin aturannya",gitignore,gaul
+"baru instal git di laptop kampus, gw perlu isi nama sama email dulu ga sebelum mulai ngoding?",setup_awal,gaul
+"gw ga bisa akses repo private gw dari terminal, katanya authentication failed",login_github,gaul
+"waduh api key gw nongol di github, anak orang bisa pake dong. harus ngapain nih",secret_kepush,gaul
+"git pull gagal krn ada perubhan yg blm di commit, solusinya apaan",local_changes_overwritten,typo
+cara nyimpen kerjaan sementara pake git stsh trs ngebalikinnya gmn,stash,typo
+kok file yg udh gw tulis di gitingore masih muncul di git status,gitignore,typo
+"git push minta usrname sm pasword, pake pass githab ga bisa",login_github,typo
+mending git fecth dulu atau lgsg git pul biar ga rusak kodingan,fetch_vs_pull,typo
+gmn caranya nggabungin brnch fitur ke mian,merge_branch,typo
+"slh commit, pngn batalin tp kodingan jgn ilang, pake apa",batalin_commit,typo
+"pindah branch tapi kerjaan gw belum selesai, gimana biar ga hilang?",stash,ambigu
+"file password ada di repo gw, gimana cara nyingkirinnya?",secret_kepush,ambigu
+"perubahan dari temen belum masuk ke laptop gw, harus gimana?",fetch_vs_pull,ambigu
+"git nggak mau kirim kode gw ke github, kenapa ya?",push_ditolak,ambigu
+gimana cara bikin akun git di laptop baru?,setup_awal,ambigu
+cara bikin rendang yang empuk,fallback,di_luar_topik
+besok di Bogor hujan nggak ya,fallback,di_luar_topik
+siapa yang menang piala dunia 2022,fallback,di_luar_topik
+rumus luas lingkaran kalau jari-jarinya 7,fallback,di_luar_topik
+tips biar ga ngantuk pas kuliah pagi,fallback,di_luar_topik
+cara rebase interactive buat menggabungkan beberapa commit jadi satu gimana?,fallback,di_luar_topik
+gimana cara cherry-pick satu commit dari branch lain ke branch gw,fallback,di_luar_topik
+cara bikin tag versi v1.0 di git terus kirim ke github,fallback,di_luar_topik
