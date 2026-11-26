@@ -1,0 +1,4 @@
+﻿metode,threshold,jumlah_uji,akurasi,fallback_rate,jumlah_error,akurasi_normal,akurasi_gaul,akurasi_typo,akurasi_ambigu,akurasi_di_luar_topik,rata_waktu_ms
+tfidf,0.2,40,0.525,0.0,0,0.7,0.6,0.7143,0.6,0.0,3.8966
+embedding,0.5,40,0.625,0.175,0,0.6,0.6,0.5714,0.6,0.75,126.1885
+indobert,0.6,40,0.325,0.125,0,0.2,0.5,0.1429,0.0,0.625,237.3306

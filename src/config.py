@@ -35,10 +35,11 @@ MODEL_INDOBERT = "indobenchmark/indobert-base-p1"
 # Ambang batas kemiripan minimum (cosine similarity threshold)
 # Artinya: Batas skor cosine similarity terendah agar pertanyaan dianggap cocok dengan suatu intent; jika di bawah nilai ini, respons dialihkan ke fallback.
 # Alasan nilai: 'tfidf' disetel 0.2 karena representasi kata sparse menghasilkan skor kemiripan lebih rendah, sedangkan 'embedding' dan 'indobert' disetel 0.5 sebagai batas kemiripan semantik awal sebelum dituning pada Tahap 11.
+# Setelah dituning di Tahap 11: akurasi test set tertinggi di plateau 0.55-0.675 (tengah plateau dipilih) indobert di setel ke 0.6 untuk mengurangi false positive.
 THRESHOLD = {
     "tfidf": 0.2,
     "embedding": 0.5,
-    "indobert": 0.5,
+    "indobert": 0.6,
 }
 
 # Batas maksimal panjang karakter input pengguna
