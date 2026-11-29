@@ -1,8 +1,8 @@
-# GitBot — Chatbot Asisten Git & GitHub
+# GitBot - Chatbot Asisten Git & GitHub
 
 GitBot adalah aplikasi chatbot asisten Git & GitHub berbasis pengetahuan terstruktur (*retrieval* berbasis kemiripan makna / *cosine similarity*) untuk tugas Ujian Akhir Semester (UAS) Kecerdasan Buatan Unpam (Kategori D). Seluruh pemrosesan berjalan lokal di komputer (CPU-only) tanpa memanggil API AI eksternal.
 
-## 1. Identitas dan deskripsi
+## Identitas dan deskripsi
 
 | | |
 |---|---|
@@ -34,7 +34,7 @@ Pilih salah satu:
    git clone https://github.com/Nauflsan/uas-ai-241011403033-naufal-sausan-sudaa
    ```
 2. **Unduh ZIP langsung dari GitHub**: buka halaman repositori, klik **Code → Download ZIP**, lalu ekstrak.
-3. **Unduh ZIP dari Google Drive**: https://drive.google.com/drive/folders/1KqwS3SmUkelvIqe7OqrJrOB2SU8JJccO?usp=sharing. Ekstrak, lalu buka terminal di folder hasil ekstrak.
+3. **Unduh ZIP dari Google Drive**: https://drive.google.com/drive/folders/1KqwS3SmUkelvIqe7OqrJrOB2SU8JJccO?usp=sharing, masuk ke folder gitbot-uas, unduh zip, Ekstrak, lalu buka terminal di folder hasil ekstrak.
 
 Ketiganya menghasilkan isi yang sama. Lanjutkan ke bagian Instalasi.
 
