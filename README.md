@@ -4,7 +4,8 @@ GitBot adalah aplikasi chatbot asisten Git & GitHub berbasis pengetahuan terstru
 
 ## 1. Identitas dan deskripsi
 
-
+| | |
+|---|---|
 | Nama | Naufal Sausan Su'daa |
 | NIM | 241011403033 |
 | Kelas | 05TPLP012 |
