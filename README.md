@@ -2,6 +2,14 @@
 
 GitBot adalah aplikasi chatbot asisten Git & GitHub berbasis pengetahuan terstruktur (*retrieval* berbasis kemiripan makna / *cosine similarity*) untuk tugas Ujian Akhir Semester (UAS) Kecerdasan Buatan Unpam (Kategori D). Seluruh pemrosesan berjalan lokal di komputer (CPU-only) tanpa memanggil API AI eksternal.
 
+## 1. Identitas dan deskripsi
+
+
+| Nama | Naufal Sausan Su'daa |
+| NIM | 241011403033 |
+| Kelas | 05TPLP012 |
+| Mata kuliah | Kecerdasan Buatan |
+
 ## Fitur
 
 - **Pilihan metode pencocokan**: TF-IDF (*baseline*), MiniLM (`paraphrase-multilingual-MiniLM-L12-v2`), dan IndoBERT (`indobenchmark/indobert-base-p1`).
@@ -11,9 +19,29 @@ GitBot adalah aplikasi chatbot asisten Git & GitHub berbasis pengetahuan terstru
 - **Validasi input**: Menolak masukan kosong/spasi saja, tanpa huruf atau angka (hanya simbol/emoji), serta teks lebih dari 300 karakter.
 - **Tombol reset percakapan**: Menghapus riwayat obrolan pada sesi aktif Streamlit.
 
-## Instalasi (Windows)
+## Data
 
-Buka terminal pada direktori proyek, buat dan aktifkan *virtual environment*, lalu pasang dependensi:
+- `data/knowledge_base.json` — basis pengetahuan: 18 intent, masing-masing 8 contoh kalimat, jawaban, perintah Git, dan sumber, ditambah jawaban *fallback*.
+- `data/test_questions.csv` — 40 pertanyaan uji berlabel (normal 10, gaul 10, typo 7, ambigu 5, di luar topik 8), terpisah dari contoh KB.
+
+## Cara Mendapatkan Kode
+
+Pilih salah satu:
+
+1. **Clone dari GitHub**
+   ```bash
+   git clone https://github.com/Nauflsan/uas-ai-241011403033-naufal-sausan-sudaa
+   ```
+2. **Unduh ZIP langsung dari GitHub**: buka halaman repositori, klik **Code → Download ZIP**, lalu ekstrak.
+3. **Unduh ZIP dari Google Drive**: https://drive.google.com/drive/folders/1KqwS3SmUkelvIqe7OqrJrOB2SU8JJccO?usp=sharing. Ekstrak, lalu buka terminal di folder hasil ekstrak.
+
+Ketiganya menghasilkan isi yang sama. Lanjutkan ke bagian Instalasi.
+
+## Instalasi
+
+Dibutuhkan Python (diuji dengan Python 3.14.2; versi lain belum diuji) dan koneksi internet untuk pemasangan awal.
+
+**Windows (PowerShell):**
 
 ```powershell
 python -m venv venv
@@ -21,26 +49,34 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**Catatan model**: Model MiniLM dan IndoBERT akan diunduh dari Hugging Face saat pertama kali dipakai (memerlukan koneksi internet sekali di awal), dan setelah itu berjalan secara lokal dari *cache*.
+**Linux / macOS:**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Catatan model**: Model MiniLM dan IndoBERT akan diunduh dari Hugging Face saat pertama kali dipakai (memerlukan koneksi internet sekali di awal), dan setelah itu berjalan secara lokal dari *cache*. Model tidak disertakan di repositori. Metode TF-IDF tidak memerlukan unduhan model.
 
 ## Cara Menjalankan
 
 Pastikan *virtual environment* sudah aktif:
 
-- **Antarmuka web Streamlit**:
-  ```powershell
+- **Antarmuka web Streamlit** (buka http://localhost:8501):
+  ```
   streamlit run app.py
   ```
 - **Chatbot mode terminal (CLI)**:
-  ```powershell
+  ```
   python -m src.chatbot
   ```
 - **Skrip evaluasi komparatif**:
-  ```powershell
+  ```
   python -m src.evaluate
   ```
 - **Pengujian otomatis (pytest)**:
-  ```powershell
+  ```
   python -m pytest tests -q
   ```
 
