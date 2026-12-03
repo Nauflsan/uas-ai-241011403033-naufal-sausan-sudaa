@@ -68,6 +68,11 @@ Pastikan *virtual environment* sudah aktif:
   ```
   streamlit run app.py
   ```
+**Catatan** : Setelah menjalankan streamlit run app.py pertama kali dan tidak muncul apapun, lakukan hal ini di terminal:
+- buka terminal yang tadi menjalankan streamlit pertama kali
+- tekan ctrl+c
+- lalu jalankan ulang streamlit nya dengan perintah yang sama streamlit run app.py
+
 - **Chatbot mode terminal (CLI)**:
   ```
   python -m src.chatbot
