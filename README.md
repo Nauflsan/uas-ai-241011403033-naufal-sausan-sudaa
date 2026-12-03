@@ -73,6 +73,8 @@ Pastikan *virtual environment* sudah aktif:
 - tekan ctrl+c
 - lalu jalankan ulang streamlit nya dengan perintah yang sama streamlit run app.py
 
+ 
+
 - **Chatbot mode terminal (CLI)**:
   ```
   python -m src.chatbot
